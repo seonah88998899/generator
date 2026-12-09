@@ -464,6 +464,17 @@ svg .tick{font-family:var(--sans);font-variant-numeric:tabular-nums}
 @media (max-width:640px){h1{font:var(--type-title3);letter-spacing:var(--tracking-title3)}.panel{padding:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 [hidden]{display:none!important}
+
+/* 등급별 점검항목 표: 머리글 고정 · 세로줄 · 등급 칸 넓힘 */
+.cwrap{overflow:visible}
+#ctab{border-collapse:separate;border-spacing:0;width:100%;border:1px solid var(--line);border-radius:10px}
+#ctab thead th{position:sticky;top:60px;z-index:5;background:var(--surface-2);box-shadow:0 1px 0 var(--line)}
+#ctab th,#ctab td{border-right:1px solid var(--line)}
+#ctab th:last-child,#ctab td:last-child{border-right:0}
+#ctab td{border-bottom:1px solid var(--line)}
+#ctab th:nth-child(2),#ctab th:nth-child(3),#ctab th:nth-child(4),#ctab td:nth-child(2),#ctab td:nth-child(3),#ctab td:nth-child(4){width:84px;min-width:84px;text-align:center;padding-left:18px;padding-right:18px}
+#ctab tr.grp td{border-right:0}
+@media(max-width:1080px){#ctab thead th{top:60px}.cwrap{overflow-x:auto}#ctab thead th{position:static}}
 </style>
 </head>
 <body>
@@ -582,7 +593,7 @@ svg .tick{font-family:var(--sans);font-variant-numeric:tabular-nums}
         <div class="note" style="margin-top:6px">칸에 <b>O</b> = 수행, 비우면 미수행, 그 밖의 글자(예: 인출X)는 조건 표시입니다. 입력하면 바로 이 브라우저에 저장됩니다. 다른 사람에게도 보이게 하려면 화면 위쪽 [모두에게 반영]을 누르세요.</div>
         <div id="cio" hidden style="margin-top:8px"><div class="note" id="ciolab" style="margin-bottom:4px"></div><textarea id="ciotxt" rows="3" style="width:100%;font-family:var(--mono);font-size:12px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px"></textarea><button class="btn" id="cioapply" hidden style="margin-top:4px">적용</button></div>
       </div>
-      <div class="scroll" style="max-height:560px;overflow:auto"><table id="ctab"></table></div>
+      <div class="cwrap"><table id="ctab"></table></div>
     </div>
     <div class="panel">
       <h2>참고 사진</h2><div class="sub" style="margin-bottom:10px">고정자 점검 시 참고하는 사진입니다(5,6호기 점검 기준표 첨부). 사진을 누르면 크게 볼 수 있습니다.</div>
