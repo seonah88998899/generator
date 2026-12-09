@@ -580,7 +580,7 @@ svg .tick{font-family:var(--sans);font-variant-numeric:tabular-nums}
     <div class="panel">
       <div class="ctl" style="margin-bottom:8px">
         <select id="csec" aria-label="설비 분류"></select>
-        <input type="search" id="cq" placeholder="점검 항목 검색" aria-label="점검 항목 검색">
+        <input type="text" id="cq" name="crit-filter-q" placeholder="점검 항목 검색" aria-label="점검 항목 검색" autocomplete="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')">
         <span class="note" id="ccount"></span><span style="flex:1"></span><button class="btn" id="cedit">점검항목 수정</button>
       </div>
       <div class="ctl" style="margin-bottom:6px"><button class="btn pri" id="cxup">엑셀 업로드</button><button class="btn" id="cxdn">현재 점검항목 엑셀로 내려받기(양식)</button>
@@ -1011,7 +1011,7 @@ function criteria(){
   $('#cmeta').innerHTML=CM[cm]||'';
   const sel=$('#csec');if(!sel.options.length||sel.dataset.k!==cm){sel.dataset.k=cm;sel.innerHTML='<option value="">전체 설비</option>'+D.crit[cm].map((s,i)=>`<option value="${i}">${esc(s[0])}</option>`).join('')}
   const eb=$('#cedit');eb.textContent=cEdit?'수정 완료':'점검항목 수정';eb.className='btn'+(cEdit?' pri':'');$('#cedtools').hidden=!cEdit;
-  sel.onchange=cTable;$('#cq').oninput=cTable;cTable();
+  sel.onchange=cTable;$('#cq').oninput=cTable;if(!$('#cq').matches(':focus'))$('#cq').value='';cTable();
 }
 $('#cedit').onclick=()=>{cEdit=!cEdit;if(!cEdit)$('#cio').hidden=true;criteria()};
 $('#ctab').onchange=e=>{const t=e.target;if(!t.dataset||!t.dataset.f)return;
